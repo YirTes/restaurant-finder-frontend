@@ -2,7 +2,8 @@ import "../components/HomePage.css";
 import React, { useEffect, useState } from "react";
 import RestaurantsList from '../components/RestaurantsList';
 import RestaurantAPI from  '../APIs/RestaurantApi';
-import {Navigate, Link} from "react-router-dom";
+import {Navigate} from "react-router-dom";
+import { useAuth } from "../components/auth";
 
 function HomePage() {
 const [restaurantItems, setRestaurants] = useState([]);
@@ -18,15 +19,28 @@ const refreshRestaurantList = () => {
 useEffect(() => {
   refreshRestaurantList();
 }, []); 
-
+const auth = useAuth();
 const [goToCreateRestaurant, setGotoState] = React.useState(false);
 const [goTologin, setGoTologinState] = React.useState(false);
+//create goto function
+const [goToCreateAccount, setGoToCretaeAccountState] = React.useState(false);
+const [goToProfile, setGoToProfileState] = React.useState(false);
 if(goToCreateRestaurant){
   return <Navigate to="/createRestaurant"/>
 }     
 
-if(goTologin){
-  return <Navigate to="/login"/>
+if(goTologin ){
+  if(!auth.user){
+    return <Navigate to="/login"/>
+  }
+  
+}  
+// 
+if(goToCreateAccount){
+  return <Navigate to="/createAccount"/>
+} 
+if(goToProfile){
+  return <Navigate to="/profile"/>
 }    
 
  
@@ -36,9 +50,18 @@ if(goTologin){
        <div  className="layout-grid-area-nav">        
            <div className="black-container">
            <p className="logo-text">FoodToGo</p>
-           <button onClick={() => {
-           setGoTologinState(true);
-          }}>Log in</button>
+           <button className="nav-button" onClick={() => {
+                   setGoTologinState(true);
+                   }}>Log in</button>
+
+          {/* create button and link it to the go to function */}
+          <button className="nav-button" onClick={() => {
+                  setGoToCretaeAccountState(true);
+                  }}>Create Account</button>
+          <button className="nav-button2" onClick={() => {
+                   setGoToProfileState(true);
+                  }}>Profile</button>
+                 
            </div>
        </div>
 

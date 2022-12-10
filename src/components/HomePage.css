@@ -65,3 +65,18 @@ font-weight: bold;
         .flex-notification-container > div:hover {
             background-color: lightgray;
         }
+        .nav-button{
+            background-color: green;
+            float: right;
+            padding: 5px 10px;
+            border-radius: 6px;
+            margin: 17px 2px;
+            color: white;
+        }
+        .nav-button2{
+            background-color: black;
+            color: white;
+            font-size: 15px;
+            padding: 22px;
+            float: left;
+        }

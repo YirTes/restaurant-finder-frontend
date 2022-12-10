@@ -3,8 +3,7 @@ import CreateRestaurant from '../components/CreateRestaurant';
 
 function CreateRestaurantPage() {
     return(
-        <div>
-        <p>add restaurnat page start here</p>
+        <div>       
         <CreateRestaurant/>
         </div>
     )

@@ -5,11 +5,9 @@ import LoginForm from '../components/LoginForm';
 
 function LoginPage() {
     return(
-        <div>
-            <p>Log in here</p>
+        <div>          
         <LoginForm/>
-        </div>
-        
+        </div>        
     )
 }
 export default LoginPage;
