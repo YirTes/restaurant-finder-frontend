@@ -1,5 +1,5 @@
 import React, {useState} from 'react';
-import AccountAPI from  '../APIs/AccountApi'; 
+import AccountAPI from  '../../APIs/AccountApi'; 
 
 function CreateAccount(){
     const [newRestaurant, setRestaurantDetails] = useState(

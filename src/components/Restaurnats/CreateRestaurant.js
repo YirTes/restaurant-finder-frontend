@@ -1,16 +1,12 @@
 import React,{ Component } from "react";
-import RestaurantAPI from  '../APIs/RestaurantApi'; 
-import '../components/LoginForm.css';
+import RestaurantAPI from  '../../APIs/RestaurantApi'; 
+import '../LoginAccount/LoginForm.css';
+
 
 class CreateRestaurant extends Component{
     constructor(props){
         super(props)
-        this.state ={
-            // id: '',
-            // name: '',
-            // city: '',
-            // street: ''
-          
+        this.state ={          
             name: '',
             city: '',
             street: '',

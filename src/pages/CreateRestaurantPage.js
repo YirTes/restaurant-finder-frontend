@@ -1,5 +1,5 @@
-import React from "react"
-import CreateRestaurant from '../components/CreateRestaurant';
+import React from "react";
+import CreateRestaurant from '../components/Restaurnats/CreateRestaurant';
 
 function CreateRestaurantPage() {
     return(

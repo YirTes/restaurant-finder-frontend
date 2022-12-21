@@ -1,9 +1,10 @@
 import "../components/HomePage.css";
 import React, { useEffect, useState } from "react";
-import RestaurantsList from '../components/RestaurantsList';
+import RestaurantsList from '../components/Restaurnats/RestaurantsList';
 import RestaurantAPI from  '../APIs/RestaurantApi';
 import {Navigate} from "react-router-dom";
-import { useAuth } from "../components/auth";
+// import Navbar from "../components/Navbar";
+import { useAuth } from "../utils/auth";
 
 function HomePage() {
 const [restaurantItems, setRestaurants] = useState([]);
@@ -12,6 +13,7 @@ const refreshRestaurantList = () => {
   RestaurantAPI.getRestaurants()
       .then(restaurantsList => {
         setRestaurants(restaurantsList);
+        console.log(restaurantItems);
       })
       .catch(error => console.log(error));
 };
@@ -66,6 +68,7 @@ if(goToProfile){
        </div>
 
        <div>Search Options
+        {/* <Navbar /> */}
         
        </div>
 

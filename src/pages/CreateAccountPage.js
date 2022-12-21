@@ -1,14 +1,11 @@
 import React from "react"
-import CreateAccount from "../components/CreateAccount";
-
+import CreateAccount from "../components/LoginAccount/CreateAccount";
 
 
 function CreateAccountPage() {
     return(
         <div>       
-        
-        <CreateAccount/>
-       
+          <CreateAccount/>       
         </div>
     )
 }

@@ -1,22 +1,21 @@
 import axios from "axios";
+import { useState, useEffect } from "react";
+   
+const login  = async(user)=>{
+    const BASE_URL = "http://localhost:8080/login";
 
-//Api url
-const BASE_URL = "http://localhost:8080/login";
+    const response =(await axios.post(BASE_URL,user)).data;  
+    const accessToken =  response['accessToken'];     
+    return show(accessToken);   
+    };
+    const show = (data)=>{  
+        
+     console.log(data);
+     return data;
+   }   
 
-//create Api const
-const LoginApi = { 
-  
-    login: thisAccount=> axios.post(BASE_URL, thisAccount)
-    //confirmation the bcrypted password (password) temporarly
-        // .then(response => response.data)
-        .then(response => {
-            console.log("api before storing");
-            //store token in the local storage
-            // if(localStorage.getItem("token")){localStorage.removeItem("token")}
-            localStorage.setItem("token", response.data.accessToken);
-            console.log("am in loginAPI sending tokn to storage");
-        }
-    )
-};
-//return Api const
-export default LoginApi;
+const LogInService ={
+    login,
+    }
+export default LogInService;
+
