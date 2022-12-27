@@ -1,0 +1,16 @@
+.chat-container{
+    max-width: 500px;
+    height: 700px;
+    margin: 0px auto;
+    background-color: white;   
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2),
+    0 4px 20px 0 rgba(0, 0, 0, 0.19);
+    margin: 0px auto;
+    padding-top: 40px;
+}
+.send-button{
+    background-color: rgb(47, 47, 234);
+    color: white;
+    border: none;
+    padding: 5px 15px;
+}

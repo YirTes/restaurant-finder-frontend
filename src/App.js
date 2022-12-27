@@ -10,6 +10,7 @@ import UnauthorizedPage from "./pages/UnauthorizedPage";
 import ViewRestaurantPage from "./pages/ViewRestaurantPage";
 import { AuthProvider } from "./utils/auth";
 import RequireAuth from "./utils/RequireAuth";
+import ChatPage from "./pages/ChatPage";
 
 
 function App() {
@@ -22,7 +23,8 @@ function App() {
           <Route path="/" element={<HomePage />} />           
           <Route path="/login" element={<LoginPage />} /> 
           <Route path="/createAccount" element={<CreateAccountPage />} />          
-          <Route path="/viewRestaurant" element={<ViewRestaurantPage/>} />         
+          <Route path="/viewRestaurant" element={<ViewRestaurantPage/>} />    
+          <Route path="/chat" element={<ChatPage/>} />       
           <Route element={<RequireAuth allowedRoles={"ADMIN"}/>}>         
              <Route path="/profile" element={<Profile />} />   
              <Route path="/createRestaurant" element={<CreateRestaurantPage />} />                            

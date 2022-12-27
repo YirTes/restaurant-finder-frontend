@@ -8,7 +8,9 @@ import '../LoginAccount/LoginForm.css';
 function LoginForm (){  
    
     const auth =useAuth();    
-    const navigate = useNavigate();     
+    const navigate = useNavigate();  
+    
+    
 
     //fils in login form (cerdentials)
     //init form with empty username and password
@@ -41,7 +43,8 @@ function LoginForm (){
             auth.login(res)
             // localStorage.setItem('token', JSON.stringify(res));
             sessionStorage.setItem('token', JSON.stringify(res));
-            navigate('/profile');
+            // navigate('/profile');
+            navigate('/chat');
         })       
       
     };
