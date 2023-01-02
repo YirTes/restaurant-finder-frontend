@@ -1,0 +1,12 @@
+.information-button{    
+    padding: 0px 6px;
+    border-radius: 50%;
+    border: 2px solid black;
+    font-weight: bolder;
+    font-size: 11px;
+    background-color: white;
+    font-family:Segoe UI;    
+}
+.menu-item-info{
+    color: rgb(156, 154, 154);
+}

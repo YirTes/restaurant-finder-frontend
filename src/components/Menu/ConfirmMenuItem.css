@@ -1,0 +1,13 @@
+.confirm-popup-container {
+    bottom: 0;   
+    width: 380px;
+    height: 520px;
+    position: fixed;   
+    right: 65px;
+    bottom: 75px;
+    padding: 0;     
+    background-color:purple; 
+    color: white; 
+    border-radius: 13px 13px 0px 13px;
+    box-shadow: 0 4px 8px 0 rgba(0, 0, 0, 0.2), 0 6px 20px 0 rgba(0, 0, 0, 0.19);
+  }

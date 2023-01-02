@@ -4,12 +4,16 @@ import ViewRestaurant from "../components/Restaurnats/ViewRestaurant";
 
 
 function ViewRestaurantPage(){
-    const [restaurants, setRestaurant] = useState({});
+    const [restaurant, setRestaurant] = useState({});
+    const [menu, setmenu] = useState([]);
     
     
     const refresh =() =>{
         RestaurantAPI.getRestaurantById(r)
-        .then(restaurants=>setRestaurant(restaurants))        
+        .then(restaurants=>
+          setRestaurant(restaurants)    
+        
+          )        
        .catch(error => console.log(error));
     }
     
@@ -22,13 +26,13 @@ function ViewRestaurantPage(){
       }else{
        
         var r = localStorage.getItem("restaurant");
-      
+       }
         return(          
             <>
-            <ViewRestaurant key={restaurants.id} restaurant={restaurants}/>               
+            <ViewRestaurant key={restaurant.id} restaurant={restaurant}/>               
             </>    
         )
-    }
+    
    
 }
 export default ViewRestaurantPage;

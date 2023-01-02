@@ -1,0 +1,21 @@
+.info-popup-container {    
+    bottom: 0;   
+    width: 300px;
+    height: 30px;
+    position: static;
+    padding: 0;     
+    background-color:white;    
+    box-shadow: 0 4px 8px 0 rgba(147, 146, 146, 0.2), 0 6px 20px 0 rgba(141, 139, 139, 0.19);    
+    margin-left: 105px;    
+  }
+  .info-popup-container div{
+    font-size: 13px;
+    color: rgb(46, 45, 45);    
+    padding-left: 6px;
+  }
+  .info-pic{
+    width: 27px;
+    height: 27px;
+    float: left;
+  }
+  

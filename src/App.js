@@ -25,10 +25,12 @@ function App() {
           <Route path="/createAccount" element={<CreateAccountPage />} />          
           <Route path="/viewRestaurant" element={<ViewRestaurantPage/>} />    
           <Route path="/chat" element={<ChatPage/>} />       
+         
           <Route element={<RequireAuth allowedRoles={"ADMIN"}/>}>         
              <Route path="/profile" element={<Profile />} />   
              <Route path="/createRestaurant" element={<CreateRestaurantPage />} />                            
-          </Route>           
+          </Route>  
+                   
           <Route path="/unauthorized" element={<UnauthorizedPage />} /> 
         </Routes>
       </Router>

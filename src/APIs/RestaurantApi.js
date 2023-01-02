@@ -14,13 +14,13 @@ const RestaurantAPI = {
     createRestaurant: newRestaurant=> axios.post(BASE_URL, newRestaurant)
         .then(response => response.data.id),
     
-    getRestaurantById: id => AuthAxios.authAxios(BASE_URL).get("/" + id)
-        .then(response => response.data)
+    // getRestaurantById: id => AuthAxios.authAxios(BASE_URL).get("/" + id)
+    //     .then(response => response.data)
 
         // getRestaurantById: id => authAxios.get("/" + id)
         // .then(response => response.data)
-    // getRestaurantById: id => axios.get(BASE_URL + "/" + id)
-    //     .then(response => response.data)
+    getRestaurantById: id => axios.get(BASE_URL + "/" + id)
+        .then(response => response.data)
 
 };
 export default RestaurantAPI;

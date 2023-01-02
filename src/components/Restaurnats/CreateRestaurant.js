@@ -8,6 +8,8 @@ class CreateRestaurant extends Component{
         super(props)
         this.state ={          
             name: '',
+            cuisine: '',
+            minOrder: '',
             city: '',
             street: '',
             houseNr: ''
@@ -28,7 +30,7 @@ render(){
 
     //if semicolon is needed
     // const {id, name, city, street} = this.state;
-    const {name, city, street, houseNr} = this.state;
+    const {name, cuisine, minOrder, city, street, houseNr} = this.state;
     return(
         <div className='back-container'>
           <div className='login-container'>
@@ -38,6 +40,16 @@ render(){
                 <div>
                    <label htmlFor="name">Name</label><br/>
                    <input type="text" name="name" value={name}
+                   onChange={this.changeHandler}/>
+                </div>
+                <div>
+                   <label htmlFor="cuisine">Cuisine</label><br/>
+                   <input type="text" name="cuisine" value={cuisine}
+                   onChange={this.changeHandler}/>
+                </div>
+                <div>
+                   <label htmlFor="minOrder">Min order</label><br/>
+                   <input type="text" name="minOrder" value={minOrder}
                    onChange={this.changeHandler}/>
                 </div>
                 <div>

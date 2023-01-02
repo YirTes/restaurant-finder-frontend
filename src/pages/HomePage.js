@@ -48,7 +48,9 @@ if(goToProfile){
  
   return (    
     <div className="layout-grid-area"> 
-      
+       <div className="layout-grid-area-header">
+          <div className="blue-header-container"><p>Header area</p></div>
+       </div>
        <div  className="layout-grid-area-nav">        
            <div className="black-container">
            <p className="logo-text">FoodToGo</p>
@@ -67,8 +69,7 @@ if(goToProfile){
            </div>
        </div>
 
-       <div>Search Options
-        {/* <Navbar /> */}
+       <div>Search Options   
         
        </div>
 
@@ -78,12 +79,13 @@ if(goToProfile){
           }}>
                Add New Restaurnat
         </button>         
-           <div className="fixed-notification-container">              
-              <RestaurantsList restaurantItems = {restaurantItems}/>                           
+           <div className="fixed-notification-container">                      
+              <RestaurantsList restaurantItems = {restaurantItems}/>                                     
            </div>             
         </div>
 
-       <div className="layout-grid-area-nav">4</div>      
+       <div className="layout-grid-area-header">
+        4</div>      
     </div>    
   );
 }
