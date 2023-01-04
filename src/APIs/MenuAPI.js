@@ -5,6 +5,8 @@ const BASE_URL = "http://localhost:8080/menu";
 
 const MenuAPI = {
     getMenu: (id) => axios.get(BASE_URL  + "/" + id)
-            .then(response => response.data.menuItems)
+            .then(response => response.data.menuItems),
+    addNewMenuItem: (menuItem) => axios.post(BASE_URL, menuItem)
+            .then(response => response.data)      
 };
 export default MenuAPI;

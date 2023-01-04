@@ -1,9 +1,16 @@
 import '../Restaurnats/ViewRestaurant.css';
 import MenuItemsList from '../Menu/MenuItemsList';
+import { useState } from 'react';
+import ConfirmMenuItem from '../Menu/ConfirmMenuItem';
 
 
 function ViewRestaurant (props){   
+  const[openPopup, setOpenPopup]= useState(false);
+  const hadleNewItemPopup=(event)=>{
+    event.preventDefault();
+    setOpenPopup(true);
 
+  }
   return(
        
     <div className="display-grid-area">
@@ -29,7 +36,9 @@ function ViewRestaurant (props){
 
       <div className='shopping-basket'><p >Basket</p></div>
       
-      <MenuItemsList key={props.restaurant.id}  menuItems = {props.restaurant.menu} />      
+      <MenuItemsList key={props.restaurant.id}  menuItems = {props.restaurant.menu} />     
+      <button onClick={hadleNewItemPopup}>Add New Menu Item</button> 
+      {openPopup && <ConfirmMenuItem restaurant={props.restaurant} closePopup={setOpenPopup}/>}
       
     </div>        
   )
