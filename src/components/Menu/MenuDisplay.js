@@ -1,6 +1,7 @@
 import './MenuItemDisplay.css';
 import { useState, useEffect } from 'react';
 import InfoModal from './InfoModal';
+import MenuAPI from '../../APIs/MenuAPI';
 
 
 function MenuDisplay(props){     
@@ -21,7 +22,12 @@ function MenuDisplay(props){
     useEffect(()=>{
         tryyyy();
     }, []);
+    
+    const handleDeleteMenuItem =(event) =>{
+        event.preventDefault();
+        MenuAPI.deleteMenuItem(event.target.value);
 
+    }
     const handleAddToBasket = () =>{      
         tryyyy();       
         selectedItemslist.push(props.menuItem);     
@@ -43,7 +49,9 @@ function MenuDisplay(props){
         
        <div key={props.menuItem.id}>       
           
-           <button className="add-button" type='button'  onClick={handleAddToBasket}>+</button>  
+           <button className="add-button" type='button'  onClick={handleAddToBasket}>+</button> 
+           <button className="add-button" type='button' value={props.menuItem.id} onClick={handleDeleteMenuItem}>Delete</button>  
+           <button className="add-button" type='button'  onClick={handleAddToBasket}>Update</button> 
                      
            <img className='menu-pic' src={require('../../images/f1.webp')} />          
            <h3>{props.menuItem.name} <button className='information-button' value={props.menuItem.description}

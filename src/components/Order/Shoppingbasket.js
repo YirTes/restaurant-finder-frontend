@@ -1,10 +1,16 @@
 import { useState, useEffect } from "react";
-import '../Order/ShoppingBasket.css'
+import '../Order/ShoppingBasket.css';
+import OrderAPI from "../../APIs/OrderApi";
 
 function ShoppingBasket(props){  
     var restaurantId = localStorage.getItem("restaurant");
     var basketkey = "basket" + restaurantId;
     const [orderItems, setOrderItems] = useState([]);   
+    // const [restaurant, setRestaurant] = useState({});
+    const [checkout, setCheckout] = useState("");
+//    useEffect(()=>{
+//     setRestaurant(props.restaurant);
+//    }, []);
    
     const refreshList=()=>{
         if(localStorage.getItem(basketkey) !== null){
@@ -12,6 +18,15 @@ function ShoppingBasket(props){
         }
         {props.setRefreshBasket(false)};       
       
+    }
+    //send order to chekout
+    const handleSendOrder=()=>{
+         var restaurant = {"id":1,"name":"Sakana","cuisine":null,"minOrder":null,"city":"Eindhoven","street":"st1","houseNr":null,"menu":[{"id":3,"name":"Teriyaki","description":"chicken with rice and teriyaki sauce","price":13},{"id":13,"name":"sia chew","description":"pork","price":23},{"id":14,"name":"Orange chicken","description":"halal","price":12}]};
+        var newOrder = {restaurant, orderItems};
+        console.log(JSON.stringify(newOrder));
+         OrderAPI.createOrder(newOrder)
+        .then(response=>setCheckout(response));
+
     }
     //remove item from shopping cart
     const handleRemoveItem =(event)=>{  
@@ -33,6 +48,7 @@ function ShoppingBasket(props){
     
 
     useEffect(() => { 
+       
         refreshList();            
       }, [props.st]); 
 
@@ -58,12 +74,17 @@ function ShoppingBasket(props){
                             </div>
                             <div className="basket-checkout-container">
                                 <div>
+                                    {/* <h1>here{JSON.stringify(restaurant)}</h1> */}
                                 <p>Subtotal<p className="item-price-text"> € 
                                 {calculateSubtotal}
                                 </p></p>
+
+
                                 <p>Delivery costs <p className="item-price-text"> € 0,00 </p></p>
                                 <h4>Total <h4 className="item-price-total">€ {calculateTotal}</h4></h4>
-                                <button className="checkout-btn">Checkout {"(€"} {calculateTotal}{")"}</button>
+                                <button onClick={handleSendOrder} className="checkout-btn">Checkout {"(€"} {calculateTotal}{")"}</button>
+
+
                                 </div>
                             </div>
                         </div>                    
