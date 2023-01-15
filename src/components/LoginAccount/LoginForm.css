@@ -48,3 +48,9 @@
     color: rgb(79, 64, 234);
     
 }
+.text-danger{
+    color: red;
+    float: right;
+    font-size: 14px;
+    margin-right: 40px;
+}

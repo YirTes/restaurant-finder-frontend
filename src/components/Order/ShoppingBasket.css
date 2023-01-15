@@ -79,7 +79,33 @@
     padding: 10px;
     border: none;
     color: white;
-
-
 }
-   
+/*--------------------------------------------------------------------------*/
+.checkout-container-grid{
+    max-width: 100%;
+    display: grid;
+    grid-template-columns: 6fr 2fr;    
+    grid-template-rows: 60px 650px;    
+    background-color: white;
+  
+}
+*.checkout-container-grid div{
+  
+    border: 1px solid rgb(243, 243, 243);
+     
+}  
+.checkout-grid-area-main{
+    grid-column: 1/2;
+    grid-row: 2/3;
+    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2),
+    0 4px 20px 0 rgba(0, 0, 0, 0.19);   
+    border: 1px solid rgb(222, 219, 219);
+}
+.checkout-grid-area-basket{
+    grid-column: 2/2;
+    grid-row: 3/5;
+    
+}
+.checkout-grid-area-nav {   
+    grid-column: 1/3;
+}

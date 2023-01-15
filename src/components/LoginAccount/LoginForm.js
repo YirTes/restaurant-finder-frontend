@@ -1,7 +1,6 @@
 import LogInService from '../../APIs/LoginApi'; 
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-// import '../components/LoginForm.css';
 import { useAuth } from '../../utils/auth';
 import '../LoginAccount/LoginForm.css';
 
@@ -28,7 +27,7 @@ function LoginForm (){
     setUserAccountDetails((previous)=>{
         return {...previous, [name]: value}        
         })   
-        console.log('in loginform');   
+         
     };   
    
    //connect the submited vlaues by checking state to the API
@@ -38,13 +37,10 @@ function LoginForm (){
       e.preventDefault();
 
          LogInService.login(user)
-         .then( res =>{
-            console.log(res)
+         .then( res =>{            
             auth.login(res)
-            // localStorage.setItem('token', JSON.stringify(res));
-            sessionStorage.setItem('token', JSON.stringify(res));
-            // navigate('/profile');
-            navigate('/chat');
+            localStorage.setItem('token', JSON.stringify(res));           
+            navigate('/');
         })       
       
     };

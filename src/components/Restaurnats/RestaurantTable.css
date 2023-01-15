@@ -1,0 +1,96 @@
+table {
+    font-family: arial, sans-serif;
+    border-collapse: collapse;
+    width: 100%;
+  } 
+ 
+  /* table lines */
+  td, th {
+    border: 1px solid #edebeb;
+    text-align: left;
+    padding: 15px;
+  }
+ 
+  /* table container including header */
+  .table-conatiner{
+    max-width: 100%;
+    height: 100%;
+    margin: 40px 80px;
+   
+  }
+  .table-title{
+    font-weight: 600;   
+    padding: none;
+    float: left;
+  }
+  .open-button{   
+    padding: 5px 7px ;
+    border: none;
+    border-radius: 3px;
+    background-color: rgb(139, 157, 240); 
+    color: white;
+   
+    margin-left: 5px;
+    font-size: 12px;
+   
+  }
+  .open-delete{
+    float: right;   
+    padding: 5px 7px ;
+    border: none;
+    border-radius: 3px;
+    background-color: rgb(238, 151, 148);
+    color: white;
+    box-shadow: 0 2px 5px 0 rgba(86, 86, 86, 0.2),
+    0 4px 20px 0 rgba(88, 88, 88, 0.19);
+    margin-left: 3px;
+    font-size: 12px;
+   
+  }
+  .update-button{
+    padding: 5px 8px ;
+    border: none;
+    border-radius: 3px;
+    background-color:  rgb(139, 157, 240);
+    color: white;
+    box-shadow: 0 2px 5px 0 rgba(86, 86, 86, 0.2),
+    0 4px 20px 0 rgba(88, 88, 88, 0.19);
+    margin-left: 4px;
+    font-size: 12px;
+  }
+  .open-icon{
+    width: 16px;
+    height: 14px;
+  }
+  .rating-text{
+    float: right;
+    margin-right: 50px;
+    margin-bottom: 50px;
+  }
+
+  .chat-conatiner{   
+    max-width: 100%;
+    height: 100%;
+    margin: 30px 80px 10px 80px; 
+    padding: 30px
+  }
+  .add-restaurant-btn{
+    float: right;
+    margin-bottom: 10px;
+    padding: 5px 10px ;
+    border: none;
+    border-radius: 3px;
+    background-color: rgb(130, 189, 130);
+    color: white;
+    box-shadow: 0 2px 5px 0 rgba(86, 86, 86, 0.2),
+    0 4px 20px 0 rgba(88, 88, 88, 0.19);
+  }
+
+  /* search input */
+  .search-input{
+    padding: 5px 7px;
+    float: left;
+    margin: 2px;
+    border: 1px solid rgb(167, 163, 163);
+    border-radius: 3px;      
+  }

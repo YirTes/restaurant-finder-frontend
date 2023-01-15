@@ -1,21 +1,20 @@
 import axios from "axios";
-import { useState, useEffect } from "react";
    
 const login  = async(user)=>{
     const BASE_URL = "http://localhost:8080/login";
 
     const response =(await axios.post(BASE_URL,user)).data;  
-    const accessToken =  response['accessToken'];     
+    const accessToken =  response['accessToken'];  
+    console.log(accessToken);
     return show(accessToken);   
     };
-    const show = (data)=>{  
-        
-     console.log(data);
+    const show = (data)=>{          
+    
      return data;
    }   
 
 const LogInService ={
     login,
     }
-export default LogInService;
+export default LogInService; 
 

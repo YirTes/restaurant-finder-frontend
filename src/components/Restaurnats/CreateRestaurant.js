@@ -1,78 +1,111 @@
-import React,{ Component } from "react";
 import RestaurantAPI from  '../../APIs/RestaurantApi'; 
 import '../LoginAccount/LoginForm.css';
+import { useState } from "react";
+import './CreateRestaurant.css';
+import '../reusableDesigns/PopupBackground.css'
 
 
-class CreateRestaurant extends Component{
-    constructor(props){
-        super(props)
-        this.state ={          
-            name: '',
-            cuisine: '',
-            minOrder: '',
-            city: '',
-            street: '',
-            houseNr: ''
-        }
+function CreateRestaurant (props){
+
+    const[unsuccessfulMessage, setUnsuccessfulMessageMessage]= useState("");
+    const[successfulMessage, setSuccessfulMessage]= useState("");
+    const [newRestaurant, setNewRestaurant] = useState({ 
+                name: '',
+                cuisine: '',
+                minOrder: '',
+                city: '',
+                street: '',
+                houseNr: ''
+            }); 
+   
+
+    const handleClosePopup = (event) =>{
+       event.preventDefault();
+          {props.closePopup(false)}
     }
-    changeHandler =(e) =>{
-        this.setState({
-            [e.target.name]: e.target.value
+    //connect the name spaces to coming any values
+    const changeHandler =(e) =>{       
+        const{name, value} = e.target;         
+        setNewRestaurant((previous)=>{
+            return {...previous, [name]: value}
+        })  
+             
+    }
+
+        
+    const submitHandler = e =>{
+        e.preventDefault();       
+        console.log(JSON.stringify(newRestaurant));
+       
+        RestaurantAPI.createRestaurant(newRestaurant)
+        .then(response=> {
+            setUnsuccessfulMessageMessage("");
+            var id = response.restaurantId;
+            setSuccessfulMessage("Restaurant with id " + id + " added");
+            console.log(response);
         })
-    }
-    submitHandler = e =>{
-        e.preventDefault()
-        console.log(this.state)
-        RestaurantAPI.createRestaurant(this.state);
-    }
-    
-render(){
+        .catch(error =>{ 
+            console.log(error.response.data)
+            setSuccessfulMessage("");
+            setUnsuccessfulMessageMessage(error.response.data)
 
-    //if semicolon is needed
-    // const {id, name, city, street} = this.state;
-    const {name, cuisine, minOrder, city, street, houseNr} = this.state;
+        });
+        
+    };
+
     return(
-        <div className='back-container'>
-          <div className='login-container'>
-            <div className='header-container'>Restaurant Registration</div>
+      
+    <div className='popup-container'>           
+        <div className='restaurant-form-container'>
+       
+        <button className='close-button' onClick={handleClosePopup}>X</button>
               
-              <form onSubmit={this.submitHandler}>           
-                <div>
-                   <label htmlFor="name">Name</label><br/>
-                   <input type="text" name="name" value={name}
-                   onChange={this.changeHandler}/>
-                </div>
-                <div>
-                   <label htmlFor="cuisine">Cuisine</label><br/>
-                   <input type="text" name="cuisine" value={cuisine}
-                   onChange={this.changeHandler}/>
-                </div>
-                <div>
-                   <label htmlFor="minOrder">Min order</label><br/>
-                   <input type="text" name="minOrder" value={minOrder}
-                   onChange={this.changeHandler}/>
-                </div>
-                <div>
-                   <label htmlFor="city">City</label><br/>
-                   <input type="text" name="city" value={city}
-                   onChange={this.changeHandler}/>
-                </div>
-                <div>
-                   <label htmlFor="street">Street</label><br/>
-                   <input type="text" name="street" value={street}
-                   onChange={this.changeHandler}/>
-                </div>
-                <div>
-                   <label htmlFor="houseNr">House Nr</label><br/>
-                   <input type="text" name="houseNr" value={houseNr}
-                   onChange={this.changeHandler}/>
-                </div>
-                   <button type="submit">Submit</button>
-              </form>
-            </div>
-        </div>
-        )
-    }
+            <form onSubmit={submitHandler}> 
+               
+                  
+                        <div className='create-form-container'>
+                            <h3>Add new restaurant</h3>                
+             
+                     
+                            <label htmlFor="name">Name</label><br/>
+                            <input type="text" name="name" 
+                            onChange={changeHandler}/>
+                 
+                            <label htmlFor="cuisine">Cuisine</label><br/>
+                            <input type="text" name="cuisine" 
+                            onChange={changeHandler}/>
+                  
+                            <label htmlFor="minOrder">Min order</label><br/>
+                            <input type="text" name="minOrder" 
+                            onChange={changeHandler}/>
+                 
+                            <label htmlFor="city">City</label><br/>
+                            <input type="text" name="city" 
+                            onChange={changeHandler}/>
+                  
+                            <label htmlFor="street">Street</label><br/>
+                            <input type="text" name="street" 
+                            onChange={changeHandler}/>                     
+                 
+                            <label htmlFor="houseNr">House Nr</label><br/>
+                            <input type="text" name="houseNr" 
+                            onChange={changeHandler}/>
+                  
+                           <button type="submit">Submit</button>
+                                   
+                    
+               </div>
+            </form>
+        </div>     
+    </div>
+    )
 }
+
 export default CreateRestaurant;
+
+
+
+
+
+
 

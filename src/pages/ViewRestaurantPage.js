@@ -3,9 +3,10 @@ import { useState, useEffect } from "react";
 import ViewRestaurant from "../components/Restaurnats/ViewRestaurant";
 
 
+
 function ViewRestaurantPage(){
     const [restaurant, setRestaurant] = useState({});
-    const [menu, setmenu] = useState([]);
+    // const [menu, setmenu] = useState([]);
     
     
     const refresh =() =>{

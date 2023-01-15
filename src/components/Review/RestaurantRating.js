@@ -1,33 +1,35 @@
 import StarRatings from 'react-star-ratings';
 import { useEffect, useState } from "react";
 import '../Review/RestaurantRating.css';
-import Heart from "react-heart";
+import ReviewAPI from '../../APIs/ReviewApi';
 
-function RestaurantRating(){
+function RestaurantRating(props){
 
-    const [rating, setRating] = useState(3.5);
-    const [active, setActive] = useState(false);
+    
+    const [rating, setRating] = useState(0);
+    
+    useEffect(()=>{
+        ReviewAPI.getAverageRating(props.restaurantId)
+        .then(response=>{setRating(response)
+        console.log(response)}) 
+      }, [props.restaurantId]);
   
    
     return(
         <div className='rating-container'>
+          
          <StarRatings
-           rating={rating}
+           rating={rating}       
            starRatedColor="rgb(239, 129, 33)"
            starHoverColor="rgb(239, 129, 33)"          
            starDimension="17px"
-           starSpacing="0px"
-           changeRating={rate => setRating(rate)}
+           starSpacing="0px"        
            numberOfStars={5}
            isAggregateRating={true}          
-        />
-        <div className='heart'>
-       <Heart 
-       isActive={active} onClick={() => setActive(!active)}
-       /></div>
-        {/* <p>Rating: {rating}</p> */}
+        />  <>{rating}</>
+       
    
      </div>
     );
 }
-export default RestaurantRating
+export default RestaurantRating;

@@ -2,12 +2,17 @@ import "../components/HomePage.css";
 import React, { useEffect, useState } from "react";
 import RestaurantsList from '../components/Restaurnats/RestaurantsList';
 import RestaurantAPI from  '../APIs/RestaurantApi';
-import {Navigate} from "react-router-dom";
-// import Navbar from "../components/Navbar";
 import { useAuth } from "../utils/auth";
+import NavBar from "../components/Navbar";
+import RatingStarInput from "../components/Review/RatingStarInput";
+
 
 function HomePage() {
-const [restaurantItems, setRestaurants] = useState([]);
+  const auth = useAuth();
+  const [restaurantItems, setRestaurants] = useState([]);
+  const [rate, setRate] = useState(0);
+ 
+
 const refreshRestaurantList = () => {   
    
   RestaurantAPI.getRestaurants()
@@ -21,64 +26,46 @@ const refreshRestaurantList = () => {
 useEffect(() => {
   refreshRestaurantList();
 }, []); 
-const auth = useAuth();
-const [goToCreateRestaurant, setGotoState] = React.useState(false);
-const [goTologin, setGoTologinState] = React.useState(false);
-//create goto function
-const [goToCreateAccount, setGoToCretaeAccountState] = React.useState(false);
-const [goToProfile, setGoToProfileState] = React.useState(false);
-if(goToCreateRestaurant){
-  return <Navigate to="/createRestaurant"/>
-}     
 
-if(goTologin ){
-  if(!auth.user){
-    return <Navigate to="/login"/>
-  }
-  
-}  
-// 
-if(goToCreateAccount){
-  return <Navigate to="/createAccount"/>
+const changeHandlerSearch =(event)=>{
+  event.preventDefault()
+  RestaurantAPI.getRestaurantByName(event.target.value)
+  .then(response=>setRestaurants(response))      
 } 
-if(goToProfile){
-  return <Navigate to="/profile"/>
-}    
+useEffect(()=>{
+  console.log(rate)
+  RestaurantAPI.getRestaurantByRating(rate)
+   .then(response=>setRestaurants(response))
 
+}, [rate]);
+// const getRestaurantByRating = () =>{
+//   RestaurantAPI.getRestaurantByName(rate)
+//   .then(response=>setRestaurants(response))      
+  
+// }
  
   return (    
     <div className="layout-grid-area"> 
        <div className="layout-grid-area-header">
           <div className="blue-header-container"><p>Header area</p></div>
        </div>
-       <div  className="layout-grid-area-nav">        
-           <div className="black-container">
-           <p className="logo-text">FoodToGo</p>
-           <button className="nav-button" onClick={() => {
-                   setGoTologinState(true);
-                   }}>Log in</button>
-
-          {/* create button and link it to the go to function */}
-          <button className="nav-button" onClick={() => {
-                  setGoToCretaeAccountState(true);
-                  }}>Create Account</button>
-          <button className="nav-button2" onClick={() => {
-                   setGoToProfileState(true);
-                  }}>Profile</button>
-                 
-           </div>
+       <div  className="layout-grid-area-nav"> 
+       <NavBar/>       
+           
        </div>
 
-       <div>Search Options   
-        
+       <div>
+          <h3 className="search-title-main">{restaurantItems?.length + " Restaurants"}</h3>
+         
+          <br/>
+       <input className='search-input-main' onChange={changeHandlerSearch} placeholder="Search by name..." />   
+       <h4 className="search-title-main" >Free delivery</h4><br/>
+       <h4 className="search-title-main" >Mininum order amount</h4>
+       <h4 className="search-title-main" >Restaurant ratings</h4>
+       <div className="search-stars-main" ><RatingStarInput ratingInput={setRate}/></div>
        </div>
 
-       <div className="layout-grid-area-content">  
-       <button onClick={() => {
-           setGotoState(true);
-          }}>
-               Add New Restaurnat
-        </button>         
+       <div className="layout-grid-area-content">        
            <div className="fixed-notification-container">                      
               <RestaurantsList restaurantItems = {restaurantItems}/>                                     
            </div>             
@@ -91,3 +78,10 @@ if(goToProfile){
 }
 
 export default HomePage;
+
+
+
+
+
+
+

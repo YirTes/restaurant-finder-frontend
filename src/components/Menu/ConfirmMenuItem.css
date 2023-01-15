@@ -54,3 +54,8 @@
   padding: 10px 16px;
   border: none;
 }
+
+/*----------------------put this only for rating popup-*/
+.rating-title{
+float: left;
+}

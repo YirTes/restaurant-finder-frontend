@@ -23,11 +23,11 @@ function MenuDisplay(props){
         tryyyy();
     }, []);
     
-    const handleDeleteMenuItem =(event) =>{
-        event.preventDefault();
-        MenuAPI.deleteMenuItem(event.target.value);
+    // const handleDeleteMenuItem =(event) =>{
+    //     event.preventDefault();
+    //     MenuAPI.deleteMenuItem(event.target.value);
 
-    }
+    // }
     const handleAddToBasket = () =>{      
         tryyyy();       
         selectedItemslist.push(props.menuItem);     
@@ -50,8 +50,8 @@ function MenuDisplay(props){
        <div key={props.menuItem.id}>       
           
            <button className="add-button" type='button'  onClick={handleAddToBasket}>+</button> 
-           <button className="add-button" type='button' value={props.menuItem.id} onClick={handleDeleteMenuItem}>Delete</button>  
-           <button className="add-button" type='button'  onClick={handleAddToBasket}>Update</button> 
+           {/* <button className="add-button" type='button' value={props.menuItem.id} onClick={handleDeleteMenuItem}>Delete</button>  
+           <button className="add-button" type='button'  onClick={handleAddToBasket}>Update</button>  */}
                      
            <img className='menu-pic' src={require('../../images/f1.webp')} />          
            <h3>{props.menuItem.name} <button className='information-button' value={props.menuItem.description}

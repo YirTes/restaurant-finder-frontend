@@ -8,9 +8,7 @@
 
 .display-grid-area-info{
     grid-column: 1/2;
-    grid-row: 3/4;
-    box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2),
-    0 4px 20px 0 rgba(0, 0, 0, 0.19);   
+    grid-row: 3/4;    
     border: 1px solid rgb(222, 219, 219);
 }
 .display-grid-area-basket{
@@ -99,9 +97,7 @@
         padding: 5px 15px;  
     }
 
-    /* .flex-notification-container > div:hover {
-        background-color: rgb(246, 243, 243);           
-    } */
+  
     .shopping-basket{
         padding-top: 50px;
         font-size: 24px;
@@ -111,4 +107,14 @@
         float: left;
         margin-left: 120px;
     }
+    .new-review-btn{
+        float: left;
+        border: none;
+        padding: 5px 8px;
+        border-radius: 3px;
+        background-color: rgb(113, 177, 88);
+        color: white;
+       
+    }
+    
     

@@ -1,8 +1,8 @@
 .chat-container{
-    max-width: 500px;
+    max-width: 600px;
     height: 700px;
     margin: 0px auto;
-    background-color: white;   
+    background-color: rgb(233, 233, 233);   
     box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.2),
     0 4px 20px 0 rgba(0, 0, 0, 0.19);
     margin: 0px auto;

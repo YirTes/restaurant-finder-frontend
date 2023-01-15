@@ -1,17 +1,14 @@
 import { useState, useEffect } from "react";
 import '../Order/ShoppingBasket.css';
-import OrderAPI from "../../APIs/OrderApi";
+import { useNavigate } from "react-router";
+
 
 function ShoppingBasket(props){  
+    const navigate = useNavigate();
     var restaurantId = localStorage.getItem("restaurant");
     var basketkey = "basket" + restaurantId;
-    const [orderItems, setOrderItems] = useState([]);   
-    // const [restaurant, setRestaurant] = useState({});
-    const [checkout, setCheckout] = useState("");
-//    useEffect(()=>{
-//     setRestaurant(props.restaurant);
-//    }, []);
-   
+    const [orderItems, setOrderItems] = useState([]);  
+
     const refreshList=()=>{
         if(localStorage.getItem(basketkey) !== null){
             setOrderItems(JSON.parse(localStorage.getItem(basketkey)));
@@ -20,13 +17,9 @@ function ShoppingBasket(props){
       
     }
     //send order to chekout
-    const handleSendOrder=()=>{
-         var restaurant = {"id":1,"name":"Sakana","cuisine":null,"minOrder":null,"city":"Eindhoven","street":"st1","houseNr":null,"menu":[{"id":3,"name":"Teriyaki","description":"chicken with rice and teriyaki sauce","price":13},{"id":13,"name":"sia chew","description":"pork","price":23},{"id":14,"name":"Orange chicken","description":"halal","price":12}]};
-        var newOrder = {restaurant, orderItems};
-        console.log(JSON.stringify(newOrder));
-         OrderAPI.createOrder(newOrder)
-        .then(response=>setCheckout(response));
-
+    const handleSendOrder=(event)=>{
+        event.preventDefault();
+        navigate('/checkout/' + event.target.value);
     }
     //remove item from shopping cart
     const handleRemoveItem =(event)=>{  
@@ -73,18 +66,13 @@ function ShoppingBasket(props){
                                   </div>
                             </div>
                             <div className="basket-checkout-container">
-                                <div>
-                                    {/* <h1>here{JSON.stringify(restaurant)}</h1> */}
+                                <div>                                    
                                 <p>Subtotal<p className="item-price-text"> € 
                                 {calculateSubtotal}
                                 </p></p>
-
-
                                 <p>Delivery costs <p className="item-price-text"> € 0,00 </p></p>
-                                <h4>Total <h4 className="item-price-total">€ {calculateTotal}</h4></h4>
-                                <button onClick={handleSendOrder} className="checkout-btn">Checkout {"(€"} {calculateTotal}{")"}</button>
-
-
+                                <h4>Total <h4 className="item-price-total">€ {calculateTotal}</h4></h4>                               
+                                <button value={restaurantId} onClick={handleSendOrder} className="checkout-btn">Checkout {"(€"} {calculateTotal}{")"}</button>
                                 </div>
                             </div>
                         </div>                    
@@ -94,7 +82,7 @@ function ShoppingBasket(props){
                 }else{
                     return(
                        <div>
-                          <img className='empty-basket' src={require('../../images/emptyBasket.png')} /> 
+                          <img alt="empty-basket-display-pic" className='empty-basket' src={require('../../images/emptyBasket.png')} /> 
                           <h2>Fill your basket</h2>
                           <p>Your basket is empty</p>
                        </div>

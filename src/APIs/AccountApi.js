@@ -8,7 +8,7 @@ const AccountAPI = {
    
     createAccount: newAccount=> axios.post(BASE_URL, newAccount)
     //confirmation the bcrypted password (password) temporarly
-    .then(response => response.data.confirmation)
+    .then(response => response.data.password)
 };
 //return Api const
 export default AccountAPI;

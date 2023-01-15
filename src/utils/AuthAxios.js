@@ -1,5 +1,6 @@
 import axios from "axios";
-const accessToken = JSON.parse(sessionStorage.getItem('token'));
+
+const accessToken = JSON.parse(localStorage.getItem('token'));
 
 const AuthAxios = {
     

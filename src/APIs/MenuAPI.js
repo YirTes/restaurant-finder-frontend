@@ -1,14 +1,20 @@
-import axios from "axios";
+import AuthAxios from "../utils/AuthAxios";
 
 const BASE_URL = "http://localhost:8080/menu";
 
 
 const MenuAPI = {
-    getMenu: (id) => axios.get(BASE_URL  + "/" + id)
-            .then(response => response.data.menuItems),
-    addNewMenuItem: (menuItem) => axios.post(BASE_URL, menuItem)
-            .then(response => response.data),
-    deleteMenuItem: (id) => axios.delete(BASE_URL  + "/" + id) 
-            .then(response => response.data)
+
+       //get menu item by id admin only
+       getMenu: (id) => AuthAxios.authAxios(BASE_URL).get("/" + id) 
+           .then(response => response.data.menuItems),
+       //add menu item admin only
+       addNewMenuItem: (menuItem) => AuthAxios.authAxios(BASE_URL).post("/", menuItem) 
+           .then(response => response.data),
+       //delete menu item admin only
+       deleteMenuItem: (id) => AuthAxios.authAxios(BASE_URL).delete("/" + id) 
+           .then(response => response.data)
+ 
+            
 };
 export default MenuAPI;
