@@ -5,14 +5,14 @@ import RestaurantAPI from  '../APIs/RestaurantApi';
 import { useAuth } from "../utils/auth";
 import NavBar from "../components/Navbar";
 import RatingStarInput from "../components/Review/RatingStarInput";
+import '../components/reusableDesigns/ToggleSwitch.css';
 
 
 function HomePage() {
   const auth = useAuth();
   const [restaurantItems, setRestaurants] = useState([]);
   const [rate, setRate] = useState(0);
- 
-
+  
 const refreshRestaurantList = () => {   
    
   RestaurantAPI.getRestaurants()
@@ -22,27 +22,22 @@ const refreshRestaurantList = () => {
       })
       .catch(error => console.log(error));
 };
-
-useEffect(() => {
-  refreshRestaurantList();
-}, []); 
-
 const changeHandlerSearch =(event)=>{
   event.preventDefault()
   RestaurantAPI.getRestaurantByName(event.target.value)
   .then(response=>setRestaurants(response))      
 } 
+
+useEffect(() => {
+  refreshRestaurantList();
+}, []); 
+
 useEffect(()=>{
   console.log(rate)
   RestaurantAPI.getRestaurantByRating(rate)
    .then(response=>setRestaurants(response))
-
 }, [rate]);
-// const getRestaurantByRating = () =>{
-//   RestaurantAPI.getRestaurantByName(rate)
-//   .then(response=>setRestaurants(response))      
-  
-// }
+
  
   return (    
     <div className="layout-grid-area"> 
@@ -54,13 +49,23 @@ useEffect(()=>{
            
        </div>
 
+       {/* options */}
        <div>
           <h3 className="search-title-main">{restaurantItems?.length + " Restaurants"}</h3>
          
           <br/>
        <input className='search-input-main' onChange={changeHandlerSearch} placeholder="Search by name..." />   
-       <h4 className="search-title-main" >Free delivery</h4><br/>
-       <h4 className="search-title-main" >Mininum order amount</h4>
+       <div className="option-container">
+       
+          <h4 className="option-text">Mininum order amount</h4>
+        
+          <label class="switch">
+                <input type="checkbox" checked/>
+                 <span class="slider round"></span>
+          </label>
+        </div><br/>
+         
+      
        <h4 className="search-title-main" >Restaurant ratings</h4>
        <div className="search-stars-main" ><RatingStarInput ratingInput={setRate}/></div>
        </div>

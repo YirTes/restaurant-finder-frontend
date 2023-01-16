@@ -26,7 +26,7 @@ function RestaurantRating(props){
            starSpacing="0px"        
            numberOfStars={5}
            isAggregateRating={true}          
-        />  <>{rating}</>
+        />  <>{Math.round(rating*10)/10}</>
        
    
      </div>
